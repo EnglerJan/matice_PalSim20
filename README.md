@@ -4,10 +4,10 @@ prezentace: 5.1.
 
 Simon: Example 1
 
-Honza:
+Honza: Section 3, natexovat uvod
 
-Michal:
+Michal: Section 4 (Example 2,3)
 
-Vojta:
+Vojta: Example 4
 
-Sebastian:
+Sebastian: ???
