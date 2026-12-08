@@ -148,11 +148,9 @@
     \[
       A_k:=V_k\trans AV_k,\qquad B_k:=W_k\trans BW_k.
     \]
-    \begin{resultbox}
       \[
         A_kY_k+Y_kB_k=(V_k\trans b_1)(W_k\trans b_2)\trans.
       \]
-    \end{resultbox}
   }
   \onslide<3->{
     \[
@@ -163,20 +161,15 @@
 \end{frame}
 
 \begin{frame}{Estimate of error}
-  \small
-  Define the exact and projected exponential actions:
-  \begin{align*}
+	\begin{alignat*}{2}
     x(t)&:=\ee^{-tA}b_1,
       & x_k(t)&:=V_k\ee^{-tA_k}V_k\trans b_1, \\[0.3em]
     y(t)&:=\ee^{-tB}b_2,
-      & y_k(t)&:=W_k\ee^{-tB_k}W_k\trans b_2.
-  \end{align*}
-  \onslide<2->{
-    \[
-      X=\int_0^\infty x(t)y(t)\trans\dd t,
-      \qquad X_k=\int_0^\infty x_k(t)y_k(t)\trans\dd t.
-    \]
+		& y_k(t)&:=W_k\ee^{-tB_k}W_k\trans b_2 \\[0.3em]
+	\onslide<2->{
+	X&=\int_0^\infty x(t)y(t)\trans\dd t, & X_k&=\int_0^\infty x_k(t)y_k(t)\trans\dd t.
   }
+  \end{alignat*}
   \onslide<3->{
   \begin{alignat*}{3}
 		  \norm{X-X_k}_\star&=\int_0^\infty [xy^T-x_ky_k^T] dt \\
