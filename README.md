@@ -5,6 +5,7 @@ prezentace: 5.1.
 Simon: Example 1
 
 Honza: Section 3, natexovat uvod
+skoro hotovo modulo prepisovani ai halucinaci
 
 Michal: Section 4 (Example 2,3)
 

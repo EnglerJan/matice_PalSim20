@@ -1,0 +1,535 @@
+\documentclass{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{tcolorbox}
+
+\beamertemplatenavigationsymbolsempty
+\setbeamertemplate{footline}{%
+  \hfill\usebeamercolor[fg]{page number in head/foot}%
+  \usebeamerfont{page number in head/foot}%
+  \insertframenumber\,/\,\inserttotalframenumber\hspace{1em}\vspace{0.6em}}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamercovered{invisible}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Sop}{\mathcal{S}}
+\newcommand{\Kry}{\mathcal{K}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle_F}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\vecop}{vec}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\range}{range}
+\DeclareMathOperator{\Span}{span}
+\newtcolorbox{resultbox}{colback=blue!5,colframe=blue!40,
+  boxrule=0.5pt,arc=1mm,left=5pt,right=5pt,top=3pt,bottom=3pt}
+
+\title{Galerkin and Petrov-Galerkin methods for Linear Matrix Equations}
+\author{Michal Döme, Jan Engler, Šimon Hůdek, Vojtěch Kloud, Sebastian Busch}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \maketitle
+\end{frame}
+
+\begin{frame}{Linear matrix equation}
+  \onslide<2->{\[
+    A_1XB_1+\cdots+A_rXB_r=F,
+    \qquad A_\ell\in\R^{n\times n},\quad B_\ell\in\R^{m\times m}.
+\]}
+  \onslide<3->{
+    \[
+      \Sop\colon\R^{n\times m}\to\R^{n\times m},
+      \qquad \Sop(X):=\sum_{\ell=1}^{r}A_\ell XB_\ell.
+    \]
+  }
+  \onslide<4->{
+    \begin{resultbox}
+    \[
+      \Sop(X)=F
+      \quad\Longleftrightarrow\quad
+      \underbrace{\left(\sum_{\ell=1}^{r}B_\ell\trans\otimes A_\ell\right)}_{\mathbf S\in\R^{nm\times nm}}
+      \vecop(X)=\vecop(F).
+    \]
+    \end{resultbox}
+  }
+\end{frame}
+
+\begin{frame}{Galerkin approximations}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.43\textwidth}
+      \centering\textbf{Vector equation}
+      \begin{align*}
+		\onslide<2->{Ax&=b \\[0.4em]}
+        \onslide<4->{x_k&=V_k y_k} \\[0.4em]
+        \onslide<6->{V_k\trans(b-Ax_k)&=0} \\[0.4em]
+        \onslide<8->{(V_k\trans AV_k)y_k&=V_k\trans b.}
+      \end{align*}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \centering\textbf{Matrix equation}
+      \begin{align*}
+		\onslide<3->{\Sop(X)&=F \\[0.4em]}
+        \onslide<5->{X_k&=V_kY_kW_k\trans} \\[0.4em]
+        \onslide<7->{V_k\trans\bigl(F-\Sop(X_k)\bigr)W_k&=0} \\[0.4em]
+        \onslide<9->{V_k\trans\Sop(V_kY_kW_k\trans)W_k&=V_k\trans FW_k.}
+      \end{align*}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Minimization property}
+  \onslide<2->{Assume $\Sop$ SPD, i.e.
+  \begin{align*}
+  \Sop(X):Y=X:&\ \Sop(Y), \qquad \Sop(X):X\geq 0\ \forall X\\
+	  \text{where} \quad &A:B=\sum_{i,j}A_{ij}B_{ij}
+\end{align*}}
+\onslide<3->{Then we can define 
+  \begin{align*}
+  \norm{X}_\Sop^2&=\Sop(X):X \\
+  \onslide<4->{\mathcal E(Y)&:=\frac12\norm{X-V_kYW_k\trans}_{\Sop}^2} \\
+  \onslide<5->{	\nabla\mathcal E(Y)&=-V_k\trans\bigl(F-\Sop(V_kYW_k\trans)\bigr)W_k} \\
+  \onslide<5->{\nabla\mathcal E(Y)=0 \quad &\Rightarrow \quad \sum_{\ell=1}^r
+      (V_k\trans A_\ell V_k)\,Y_k\,(W_k\trans B_\ell W_k)
+  =V_k\trans FW_k.}
+\end{align*}}
+\onslide<6->{\begin{resultbox}
+	  \[
+		  \norm{X-X_k}_{\Sop}
+		  =\min_{Y\in\R^{k\times k}}\norm{X-V_kYW_k\trans}_{\Sop}.
+	  \]
+\end{resultbox}}
+\end{frame}
+
+\begin{frame}{Sylvester Equation}
+  \[
+    AX+XB=F,
+    \qquad A\in\R^{n\times n},\quad B\in\R^{m\times m}.
+  \]
+  \onslide<2->{
+    \[
+      (I_m\otimes A+B\trans\otimes I_n)\vecop(X)=\vecop(F),
+    \]
+    \[
+      \sigma(I_m\otimes A+B\trans\otimes I_n)
+      =\{\lambda_i(A)+\lambda_j(B):1\leq i\leq n,\ 1\leq j\leq m\}.
+    \]
+  }
+  \onslide<3->{
+    \begin{resultbox}
+      There is a unique solution for every $F$ if and only if
+      \[
+        \sigma(A)\cap\sigma(-B)=\varnothing.
+      \]
+    \end{resultbox}
+  }
+  \onslide<4->{The unique solution is
+    \[
+      X=\int_0^\infty\ee^{-tA}b_1b_2\trans\ee^{-tB}\dd t.
+    \]
+  }
+\end{frame}
+
+
+\begin{frame}{The reduced Sylvester equation}
+  \[
+    X_k=V_kY_kW_k\trans,
+    \qquad V_k\trans(AX_k+X_kB-b_1b_2\trans)W_k=0.
+  \]
+  \onslide<2->{
+    Define
+    \[
+      A_k:=V_k\trans AV_k,\qquad B_k:=W_k\trans BW_k.
+    \]
+    \begin{resultbox}
+      \[
+        A_kY_k+Y_kB_k=(V_k\trans b_1)(W_k\trans b_2)\trans.
+      \]
+    \end{resultbox}
+  }
+  \onslide<3->{
+    \[
+      X_k=V_k\left(\int_0^\infty
+      \ee^{-tA_k}(V_k\trans b_1)(W_k\trans b_2)\trans\ee^{-tB_k}\dd t\right)W_k\trans.
+    \]
+  }
+\end{frame}
+
+\begin{frame}{Estimate of error}
+  \small
+  Define the exact and projected exponential actions:
+  \begin{align*}
+    x(t)&:=\ee^{-tA}b_1,
+      & x_k(t)&:=V_k\ee^{-tA_k}V_k\trans b_1, \\[0.3em]
+    y(t)&:=\ee^{-tB}b_2,
+      & y_k(t)&:=W_k\ee^{-tB_k}W_k\trans b_2.
+  \end{align*}
+  \onslide<2->{
+    \[
+      X=\int_0^\infty x(t)y(t)\trans\dd t,
+      \qquad X_k=\int_0^\infty x_k(t)y_k(t)\trans\dd t.
+    \]
+  }
+  \onslide<3->{
+  \begin{alignat*}{3}
+		  \norm{X-X_k}_\star&=\int_0^\infty [xy^T-x_ky_k^T] dt \\
+							&\leq\frac12\int_0^\infty
+		  \Bigl[\norm{x-x_k}_2(\norm{y}_2+\norm{y_k}_2)\\
+							&\qquad +(\norm{x}_2+\norm{x_k}_2)\norm{y-y_k}_2\Bigr]\dd t.
+    \end{alignat*}
+  }
+\end{frame}
+
+\begin{frame}{Exponential decay supplies the weights}
+  Write
+  \[
+    a:=\lambda_{\min}(A)>0,\qquad b:=\lambda_{\min}(B)>0.
+  \]
+  Then $\lambda_{\min}(A_k)\geq a$, $\lambda_{\min}(B_k)\geq b$. Hence
+  \[
+    \norm{x(t)}_2,\ \norm{x_k(t)}_2\leq\ee^{-at},
+    \qquad
+    \norm{y(t)}_2,\ \norm{y_k(t)}_2\leq\ee^{-bt}.
+  \]
+  \onslide<2->{
+    \begin{resultbox}
+    \[
+      \norm{X-X_k}_\star
+      \leq\int_0^\infty
+      \Bigl[\ee^{-bt}\norm{x(t)-x_k(t)}_2
+            +\ee^{-at}\norm{y(t)-y_k(t)}_2\Bigr]\dd t.
+    \]
+    \end{resultbox}
+  }
+\end{frame}
+
+\begin{frame}{Chebyshev polynomials}
+  \[
+    T_j(\cos\theta)=\cos(j\theta),\qquad 0\leq\theta\leq\pi,
+  \]
+  \[
+    T_0(z)=1,\quad T_1(z)=z,\quad
+    T_{j+1}(z)=2zT_j(z)-T_{j-1}(z).
+  \]
+  \onslide<2->{
+    Substituting $z=\cos\theta$ gives the weighted orthogonality:
+    \begin{align*}
+      \int_{-1}^{1}\frac{T_i(z)T_j(z)}{\sqrt{1-z^2}}\dd z
+        &=\int_0^\pi\cos(i\theta)\cos(j\theta)\dd\theta \\
+        &=\begin{cases}
+          \pi,&i=j=0,\\
+          \pi/2,&i=j\geq1,\\
+          0,&i\ne j.
+        \end{cases}
+    \end{align*}
+  }
+  \onslide<3->{
+    \[
+      |T_j(z)|\leq1\quad\text{on }[-1,1].
+    \]
+    We will use these polynomials to approximate $\ee^{az}$.
+  }
+\end{frame}
+
+\begin{frame}{Computing the Chebyshev coefficients}
+  Write $\ee^{az}=\sum_{j=0}^\infty c_j(a)T_j(z)$ on $[-1,1]$.
+  Orthogonality yields
+  \begin{align*}
+    \onslide<2->{c_0(a)
+      &=\frac1\pi\int_{-1}^{1}\frac{\ee^{az}}{\sqrt{1-z^2}}\dd z
+        =\frac1\pi\int_0^\pi\ee^{a\cos\theta}\dd\theta,}\\[0.8em]
+    \onslide<3->{c_j(a)
+      &=\frac2\pi\int_{-1}^{1}\frac{\ee^{az}T_j(z)}{\sqrt{1-z^2}}\dd z\\
+      &=\frac2\pi\int_0^\pi\ee^{a\cos\theta}\cos(j\theta)\dd\theta,
+      \qquad j\geq1.}
+  \end{align*}
+  \onslide<3->{
+    \medskip
+    These are the cosine Fourier coefficients of $\ee^{a\cos\theta}$.
+  }
+\end{frame}
+
+\begin{frame}{The coefficients are modified Bessel functions}
+  For $a>0$ and real $\nu$, the modified Bessel function has the representation
+  \begin{align*}
+    I_\nu(a)
+      ={}&\frac1\pi\int_0^\pi\ee^{a\cos\theta}\cos(\nu\theta)\dd\theta\\
+      &-\frac{\sin(\nu\pi)}\pi\int_0^\infty\ee^{-a\cosh s-\nu s}\dd s.
+  \end{align*}
+  \onslide<2->{
+    For $\nu=j\in\{0,1,2,\ldots\}$, the second term vanishes:
+    \[
+      I_j(a)=\frac1\pi\int_0^\pi\ee^{a\cos\theta}\cos(j\theta)\dd\theta.
+    \]
+  }
+  \onslide<3->{
+    Thus $c_0(a)=I_0(a)$ and $c_j(a)=2I_j(a)$ for $j\geq1$:
+    \begin{resultbox}
+      \[
+        \ee^{az}=I_0(a)+2\sum_{j=1}^\infty I_j(a)T_j(z),
+        \qquad -1\leq z\leq1.
+      \]
+    \end{resultbox}
+    {\footnotesize The series converges absolutely and uniformly on $[-1,1]$.
+    At $a=0$, use continuity.}
+  }
+\end{frame}
+
+\begin{frame}{Applying the expansion to a matrix exponential}
+  Let $a=\lambda_{\min}(A)$ and $M_A=\lambda_{\max}(A)>a$. Define
+  \[
+    c_A:=\frac{M_A+a}{2},\qquad d_A:=\frac{M_A-a}{2},\qquad
+    A':=\frac{c_AI-A}{d_A}.
+  \]
+  \onslide<2->{
+    \[
+      \sigma(A')\subset[-1,1],\qquad
+      A=c_AI-d_AA',\qquad
+      \ee^{-tA}=\ee^{-c_At}\ee^{d_AtA'}.
+    \]
+  }
+  \onslide<3->{
+    \begin{resultbox}
+    \[
+      \ee^{-tA}=\ee^{-c_At}
+      \left[I_0(d_At)I+2\sum_{j=1}^{\infty}I_j(d_At)T_j(A')\right].
+    \]
+    \end{resultbox}
+    Since $A'$ is symmetric,
+    \[
+      \norm{T_j(A')}_2=\max_{\lambda\in\sigma(A')}|T_j(\lambda)|\leq1.
+    \]
+  }
+\end{frame}
+
+\begin{frame}{Now choose polynomial Krylov subspaces}
+  \[
+    \range(V_k)=\Kry_k(A,b_1):=\Span\{b_1,Ab_1,\ldots,A^{k-1}b_1\},
+  \]
+  \[
+    \range(W_k)=\Kry_k(B,b_2),\qquad A_k=V_k\trans AV_k.
+  \]
+  \onslide<2->{
+    Polynomial exactness: for every polynomial $q$ with $\deg q\leq k-1$,
+    \[
+      q(A)b_1=V_kq(A_k)V_k\trans b_1.
+    \]
+    {\small Indeed, $A^jb_1\in\range(V_k)$ for $j<k$, so repeated
+    projection leaves these vectors unchanged.}\par
+  }
+  \onslide<3->{
+    For $f_t(z):=\ee^{-tz}$, subtract the same polynomial action on both sides:
+    \begin{align*}
+      x-x_k
+      &=[f_t(A)-q(A)]b_1
+       -V_k[f_t(A_k)-q(A_k)]V_k\trans b_1,\\[0.3em]
+      \norm{x-x_k}_2
+      &\leq2\max_{z\in[a,M_A]}|f_t(z)-q(z)|.
+    \end{align*}
+    {\small Here $\sigma(A_k)\subset[a,M_A]$ and $\norm{b_1}_2=1$.}
+  }
+\end{frame}
+
+\begin{frame}{The Chebyshev tail bounds the vector error}
+  Choose the polynomial of degree at most $k-1$:
+  \[
+    q_{k-1,t}(z)=\ee^{-c_At}
+    \left[I_0(d_At)+2\sum_{j=1}^{k-1}I_j(d_At)
+      T_j\!\left(\frac{c_A-z}{d_A}\right)\right].
+  \]
+  \onslide<2->{
+    Since $I_j(s)\geq0$ for $s\geq0$ and $|T_j|\leq1$ on $[-1,1]$,
+    \[
+      \max_{z\in[a,M_A]}|\ee^{-tz}-q_{k-1,t}(z)|
+      \leq2\ee^{-c_At}\sum_{j=k}^\infty I_j(d_At).
+    \]
+  }
+  \onslide<3->{
+    \begin{resultbox}
+      \[
+        \norm{x(t)-x_k(t)}_2
+        \leq4\ee^{-c_At}\sum_{j=k}^\infty I_j(d_At).
+      \]
+    \end{resultbox}
+    The analogous bound holds for $y-y_k$, with
+    $c_B=(\lambda_{\max}(B)+b)/2$ and $d_B=(\lambda_{\max}(B)-b)/2$.
+  }
+\end{frame}
+
+\begin{frame}{Integrating the Bessel coefficients}
+  For $p>1$ and integer $j\geq0$, the integral representation and Fubini give
+  \begin{align*}
+    L_j(p)&:=\int_0^\infty\ee^{-ps}I_j(s)\dd s\\
+      &=\frac1\pi\int_0^\pi\cos(j\theta)
+        \left(\int_0^\infty\ee^{-(p-\cos\theta)s}\dd s\right)\dd\theta\\
+      &=\frac1\pi\int_0^\pi\frac{\cos(j\theta)}{p-\cos\theta}\dd\theta.
+  \end{align*}
+  \onslide<2->{
+    Set $\rho=p+\sqrt{p^2-1}>1$, so $r:=\rho^{-1}=p-\sqrt{p^2-1}$.
+    The geometric series gives
+    \[
+      1+2\sum_{\ell=1}^\infty r^\ell\cos(\ell\theta)
+      =\frac{1-r^2}{1-2r\cos\theta+r^2}
+      =\frac{\sqrt{p^2-1}}{p-\cos\theta}.
+    \]
+  }
+  \onslide<3->{
+    By cosine orthogonality,
+    \[
+      \boxed{\displaystyle L_j(p)=\frac{\rho^{-j}}{\sqrt{p^2-1}}.}
+    \]
+  }
+\end{frame}
+
+\begin{frame}{The parameters $p$ and $\rho$}
+  \small
+  Define the weighted vector error
+  \[
+    E_A:=\int_0^\infty\ee^{-bt}\norm{x(t)-x_k(t)}_2\dd t.
+  \]
+  \onslide<2->{
+    The tail bound and Tonelli's theorem give
+    \begin{align*}
+      E_A&\leq4\sum_{j=k}^\infty\int_0^\infty
+        \ee^{-(c_A+b)t}I_j(d_At)\dd t\\
+      &=\frac4{d_A}\sum_{j=k}^\infty
+        \int_0^\infty\ee^{-p_As}I_j(s)\dd s,
+        \qquad s=d_At.
+    \end{align*}
+  }
+  \onslide<3->{
+    \[
+      p_A:=\frac{c_A+b}{d_A}
+        =\frac{\lambda_{\max}(A)+a+2b}{\lambda_{\max}(A)-a}>1,
+      \qquad \rho_A:=p_A+\sqrt{p_A^2-1}.
+    \]
+    \begin{resultbox}
+      \[
+        E_A\leq
+        \frac4{d_A\sqrt{p_A^2-1}}
+        \frac{\rho_A^{-k}}{1-\rho_A^{-1}}.
+      \]
+    \end{resultbox}
+  }
+\end{frame}
+
+\begin{frame}{Shifted condition numbers}
+  \small
+  Set $\delta:=a+b=\lambda_{\min}(A)+\lambda_{\min}(B)$ and define
+  \[
+    \widehat\kappa_A:=\frac{\lambda_{\max}(A)+b}{\delta},
+    \qquad
+    \widehat\kappa_B:=\frac{\lambda_{\max}(B)+a}{\delta}.
+  \]
+  These are the spectral condition numbers of $A+bI$ and $B+aI$.
+  \onslide<2->{
+    \[
+      p_A=\frac{\widehat\kappa_A+1}{\widehat\kappa_A-1},
+      \qquad
+      \rho_A=\frac{\sqrt{\widehat\kappa_A}+1}{\sqrt{\widehat\kappa_A}-1}.
+    \]
+  }
+  \onslide<3->{
+    \begin{resultbox}
+      In the Lyapunov case $B=A$, write
+      $\lambda_{\min}=a$ and $\lambda_{\max}=\lambda_{\max}(A)$. Then
+      \[
+        \widehat\kappa=\frac{\lambda_{\max}+\lambda_{\min}}{2\lambda_{\min}},
+        \qquad
+        p=\frac{3\lambda_{\min}+\lambda_{\max}}{\lambda_{\max}-\lambda_{\min}}
+          =\frac{\widehat\kappa+1}{\widehat\kappa-1},
+      \]
+      \[
+        \rho=p+\sqrt{p^2-1}
+          =\frac{\sqrt{\widehat\kappa}+1}{\sqrt{\widehat\kappa}-1}.
+      \]
+    \end{resultbox}
+  }
+\end{frame}
+
+\begin{frame}{Simplifying the integrated tail}
+  \small
+  The preceding definitions imply
+  \[
+    d_A=\frac{\delta}{2}(\widehat\kappa_A-1),
+    \qquad
+    \sqrt{p_A^2-1}=\frac{2\sqrt{\widehat\kappa_A}}{\widehat\kappa_A-1},
+  \]
+  \[
+    \frac1{1-\rho_A^{-1}}=\frac{\sqrt{\widehat\kappa_A}+1}{2},
+    \qquad
+    \rho_A^{-1}=\frac{\sqrt{\widehat\kappa_A}-1}{\sqrt{\widehat\kappa_A}+1}.
+  \]
+  \onslide<2->{
+    Therefore,
+    \begin{align*}
+      E_A
+      &\leq\frac4{d_A\sqrt{p_A^2-1}}
+        \frac{\rho_A^{-k}}{1-\rho_A^{-1}}\\[0.5em]
+      &=\frac2\delta\,
+        \frac{\sqrt{\widehat\kappa_A}+1}{\sqrt{\widehat\kappa_A}}
+        \left(\frac{\sqrt{\widehat\kappa_A}-1}
+                   {\sqrt{\widehat\kappa_A}+1}\right)^k.
+    \end{align*}
+  }
+  \onslide<3->{
+    Exchanging $A$ and $B$ gives the same estimate for
+    \[
+      E_B:=\int_0^\infty\ee^{-at}\norm{y(t)-y_k(t)}_2\dd t,
+    \]
+    with $\widehat\kappa_A$ replaced by $\widehat\kappa_B$.
+  }
+\end{frame}
+
+\begin{frame}{The error bound for the Sylvester equation}
+  $A,B$ are SPD, $\norm{b_1}_2=\norm{b_2}_2=1$, and
+  \[
+    AX+XB=b_1b_2\trans,\qquad X_k=V_kY_kW_k\trans,
+  \]
+  where $V_k,W_k$ span $\Kry_k(A,b_1),\Kry_k(B,b_2)$, with $k\geq1$.
+  \onslide<2->{
+    \begin{resultbox}
+    \small
+    \[
+    \begin{aligned}
+      \norm{X-X_k}_\star
+      \leq\frac{2}{\lambda_{\min}(A)+\lambda_{\min}(B)}
+      \Bigg[&\frac{\sqrt{\widehat\kappa_A}+1}{\sqrt{\widehat\kappa_A}}
+        \left(\frac{\sqrt{\widehat\kappa_A}-1}{\sqrt{\widehat\kappa_A}+1}\right)^k\\[0.6em]
+      +{}&\frac{\sqrt{\widehat\kappa_B}+1}{\sqrt{\widehat\kappa_B}}
+        \left(\frac{\sqrt{\widehat\kappa_B}-1}{\sqrt{\widehat\kappa_B}+1}\right)^k
+      \Bigg].
+    \end{aligned}
+    \]
+    \end{resultbox}
+    \[
+      \widehat\kappa_A=\frac{\lambda_{\max}(A)+\lambda_{\min}(B)}{\lambda_{\min}(A)+\lambda_{\min}(B)},
+      \qquad
+      \widehat\kappa_B=\frac{\lambda_{\max}(B)+\lambda_{\min}(A)}{\lambda_{\min}(A)+\lambda_{\min}(B)}.
+    \]
+    {\footnotesize $\norm{\cdot}_\star=\norm{\cdot}_2$ or $\norm{\cdot}_F$.
+    For unnormalized $b_1,b_2$, multiply the bound by $\norm{b_1}_2\norm{b_2}_2$.}
+  }
+\end{frame}
+
+\begin{frame}{References}
+  \small
+  \begin{thebibliography}{9}
+
+    \bibitem{DLMF}
+      NIST Digital Library of Mathematical Functions.
+      \newblock Modified Bessel functions:
+      \href{https://dlmf.nist.gov/10.32.E3}{10.32.3},
+      \href{https://dlmf.nist.gov/10.32.E4}{10.32.4} (integral representations);
+      \href{https://dlmf.nist.gov/10.35.E2}{10.35.2} (Jacobi--Anger expansion).
+  \end{thebibliography}
+\end{frame}
+
+\end{document}
