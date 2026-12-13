@@ -512,6 +512,183 @@
   }
 \end{frame}
 
+\begin{frame}
+  \centering
+  \vspace*{\fill}
+  {\Huge Lyapunov equation\par}
+  \vspace{1.5em}
+  {\Large\[
+    AX+XA^{+}=-P
+  \]}
+  \vspace*{\fill}
+\end{frame}
+
+\begin{frame}{Integrals of ODE solutions}
+  Let $A\in\R^{n\times n}$ satisfy
+  \[
+    \exists\,\varepsilon>0\ \ \forall\lambda\in\sigma(A):
+    \qquad \Re(\lambda)<-\varepsilon.
+  \]
+  Consider
+  \[
+    \dot{s}=A^{+}s,\qquad s(0)=s_0,\qquad s(t)\in\R^n
+    \quad\Longrightarrow\quad s(t)=\exp(A^{+}t)s_0.
+  \]
+  We study the behaviour of
+  \[
+    \frac{\dd}{\dd t}\bigl(s^{+}Xs\bigr)
+      =s^{+}\bigl(AX+XA^{+}\bigr)s
+      =-s^{+}Ps+s^{+}R(X)s,
+  \]
+  where $R(X):=AX+XA^{+}+P$ is the residual.
+\end{frame}
+
+\begin{frame}{Integrals of ODE solutions}
+  Integrating from $0$ to $T$ gives
+  \[
+    \begin{aligned}
+      s(T)^{+}Xs(T)-s_0^{+}Xs_0
+        &=-\int_0^T s(t)^{+}Ps(t)\dd t\\
+        &\quad+\int_0^T s(t)^{+}R(X)s(t)\dd t.
+    \end{aligned}
+  \]
+  Since $s(T)\to0$ as $T\to\infty$, we obtain
+  \[
+    s_0^{+}Xs_0
+      =\int_0^\infty s(t)^{+}Ps(t)\dd t
+       -\int_0^\infty s(t)^{+}R(X)s(t)\dd t.
+  \]
+  In particular, when $R(X)=0$,
+  \[
+    s_0^{+}Xs_0=\int_0^\infty s(t)^{+}Ps(t)\dd t.
+  \]
+  \medskip
+  \textbf{Note:} $P\succeq0\ \Longrightarrow\ X\succeq0$.
+\end{frame}
+
+\begin{frame}{Why the Frobenius residual matters}
+  \small
+  Write $R:=R(X)$. The residual contribution satisfies
+  \[
+    \begin{aligned}
+      \left|\int_0^\infty s(t)^{+}Rs(t)\dd t\right|
+      &\leq\sup_{\norm{v}_2=1}\left|v^{+}Rv\right|
+        \int_0^\infty\norm{s(t)}_2^2\dd t,\\[0.6em]
+      \sup_{\norm{v}_2=1}\left|v^{+}Rv\right|
+      &\leq\norm{R}_2\leq\norm{R}_F.
+    \end{aligned}
+  \]
+  Therefore, minimizing $\norm{R(X)}_F$ controls the residual
+  contribution when computing the quantity of interest
+  $\displaystyle\int_0^\infty s(t)^{+}Ps(t)\dd t$.
+  The unconstrained minimization is
+  \[
+    X_\star\in\operatorname*{arg\,min}_{X\in\R^{n\times n}}
+      \norm{AX+XA^{+}+P}_F.
+  \]
+  \textbf{Note:} The Frobenius norm is chosen because it is easy to compute.
+\end{frame}
+
+\begin{frame}{Control theory and stability investigation}
+  For $P=BB^{+}$,
+  \[
+    \begin{aligned}
+      \frac{\dd}{\dd t}\bigl(s^{+}Xs\bigr)
+      &=s^{+}\bigl(AX+XA^{+}\bigr)s\\
+      &=-s^{+}BB^{+}s+s^{+}R(X)s\\
+      &=-\norm{B^{+}s}_2^2+s^{+}R(X)s.
+    \end{aligned}
+  \]
+  Here, positive semidefiniteness of $X$ is imposed as a constraint:
+  \[
+    X_\star\in\operatorname*{arg\,min}_{X\succeq0}
+      \norm{AX+XA^{+}+BB^{+}}_F.
+  \]
+  \medskip
+  {\small In typical control problems, $B\in\R^{n\times q}$ with
+  $q\ll n$: far fewer control inputs than state variables are available,
+  and consequently $\operatorname{rank}P\leq\operatorname{rank}B\leq q\ll n$.\par}
+\end{frame}
+
+\begin{frame}{Petrov--Galerkin method and residual minimisation}
+  \small
+  Start with the QR decomposition
+  \[
+    B=V_1L_B,\qquad V_1^{+}V_1=I,
+    \qquad \range(V_1)=\range(B).
+  \]
+  At step $k$, the block Arnoldi relation is
+  \[
+    AV_k=[V_k,\widetilde V_{k+1}]\,\underline H_k .
+  \]
+  The new block is orthogonalised against $V_k$ and then normalised.
+  Appending it gives
+  \[
+    V_{k+1}:=[V_k,\widetilde V_{k+1}],
+    \qquad V_{k+1}^{+}V_{k+1}=I.
+  \]
+  Hence $V_k$ is an orthonormal basis of the generalised block Krylov space
+  \[
+    \Kry_k(A,B):=\range\bigl([B,AB,\ldots,A^{k-1}B]\bigr).
+  \]
+\end{frame}
+
+\begin{frame}{Petrov--Galerkin method and residual minimisation}
+  \small
+  For the Krylov approximation $X_k=V_kY_kV_k^{+}$, the residual is
+  \[
+    R_k:=R(X_k)
+      =AV_kY_kV_k^{+}+V_kY_kV_k^{+}A^{+}+BB^{+}.
+  \]
+  With $V_{k+1}=[V_k,\widetilde V_{k+1}]$ and
+  $AV_k=V_{k+1}\underline H_k$, we have
+  \[
+    E_k:=V_{k+1}^{+}V_k=
+      \begin{bmatrix}I\\0\end{bmatrix},
+    \qquad
+    C_k:=V_{k+1}^{+}B=
+      \begin{bmatrix}L_B\\0\end{bmatrix}.
+  \]
+  Thus $V_k=V_{k+1}E_k$, $B=V_{k+1}C_k$, and the residual becomes
+  \[
+    R_k=V_{k+1}\left(
+      \underline H_kY_kE_k^{+}+E_kY_k\underline H_k^{+}
+      +\begin{bmatrix}L_BL_B^{+}&0\\0&0\end{bmatrix}
+      \right)V_{k+1}^{+}.
+  \]
+  Orthonormality of $V_{k+1}$ gives
+  \[
+    \norm{R(X_k)}_F
+    =\left\|
+      \underline H_kY_kE_k^{+}+E_kY_k\underline H_k^{+}
+      +\begin{bmatrix}L_BL_B^{+}&0\\0&0\end{bmatrix}
+      \right\|_F .
+  \]
+\end{frame}
+
+\begin{frame}{Comparison with GMRES: residual convergence}
+  \centering
+  \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]
+    {images/gmres_relative_residual.pdf}
+  \vfill
+  {\tiny\centering
+    \(A=Q^{-1}\operatorname{diag}(\lambda_1,\ldots,\lambda_{200})Q\), so
+    \(\sigma(A)=\left\{10^{2(j-1)/199}:j=1,\ldots,200\right\}\):
+    200 logarithmically spaced eigenvalues in \([1,100]\).\par}
+\end{frame}
+
+\begin{frame}{Comparison with GMRES: spectrum of $X_k$}
+  \centering
+  \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]
+    {images/gmres_extreme_eigenvalues.pdf}
+\end{frame}
+
+\begin{frame}{Comparison with GMRES: reduced-matrix spectrum}
+  \centering
+  \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]
+    {images/reduced_nonnegative_eigenvalues.pdf}
+\end{frame}
+
 \begin{frame}{References}
   \small
   \begin{thebibliography}{9}
