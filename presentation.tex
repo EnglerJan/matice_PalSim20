@@ -689,6 +689,80 @@
     {images/reduced_nonnegative_eigenvalues.pdf}
 \end{frame}
 
+\begin{frame}{Example 4: the approximation has the wrong sign}
+  \[
+    AX+XA^{+}+bb^{+}=0,\qquad A=QDQ^{-1}\in\R^{1000\times1000},
+    \qquad \norm{b}_2=1,
+  \]
+  where $D$ has logarithmically spaced eigenvalues in $[1,100]$ and $Q$ is random.
+  \onslide<2->{
+    \[
+      \Re(\lambda)>0\ \ \forall\lambda\in\sigma(A)
+      \quad\Longrightarrow\quad X\preceq0.
+    \]
+  }
+  \onslide<3->{%
+    We look for $X_k=V_kY_kV_k^{+}$ with $\range(V_k)=\Kry_k(A,b)$ and
+    \[
+      Y_k^{\mathrm{uncon}}=\operatorname*{arg\,min}_{Y}
+      \left\|
+        \underline H_kYE_k^{+}+E_kY\underline H_k^{+}
+        +\begin{bmatrix}1&0\\0&0\end{bmatrix}
+      \right\|_F .
+    \]
+  }
+  \onslide<4->{
+    \begin{resultbox}
+      The residual is minimal, but nothing forces $Y_k^{\mathrm{uncon}}\preceq0$.
+    \end{resultbox}
+  }
+\end{frame}
+
+\begin{frame}{Example 4: positive eigenvalues of $Y_k^{\mathrm{uncon}}$}
+  \centering
+  \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]
+    {images/example4_positive_eigenvalues.pdf}
+
+  \small
+  Indefinite from $k=3$ on. The number of positive eigenvalues grows
+  from 1 to 24, but they get smaller.
+\end{frame}
+
+\begin{frame}{Constrained residual minimisation}
+  Add the sign as a constraint:
+  \[
+    Y_k^{\mathrm{const}}=\operatorname*{arg\,min}_{Y\preceq0}
+    \underbrace{\left\|
+      \underline H_kYE_k^{+}+E_kY\underline H_k^{+}
+      +\begin{bmatrix}1&0\\0&0\end{bmatrix}
+    \right\|_F}_{=:\,\norm{\mathcal R(Y)}_F}.
+  \]
+  \onslide<2->{%
+    The article uses Yalmip and SeDuMi. We use the projected gradient method:
+    \[
+      Y\ \leftarrow\ \Pi\bigl(Y-\tau\,\nabla\tfrac12\norm{\mathcal R(Y)}_F^2\bigr),
+      \qquad
+      \Pi(U\Lambda U^{+})=U\min(\Lambda,0)U^{+}.
+    \]
+  }
+  \onslide<3->{%
+    Since the minimum is taken over a smaller set,
+    \[
+      \norm{R_k^{\mathrm{uncon}}}_F\leq\norm{R_k^{\mathrm{const}}}_F .
+    \]
+  }
+\end{frame}
+
+\begin{frame}{Example 4: the constraint costs almost nothing}
+  \centering
+  \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]
+    {images/example4_residuals.pdf}
+
+  \small
+  Both variants need 71 iterations (68 in the article).
+  The residuals differ by less than $1\,\%$.
+\end{frame}
+
 \begin{frame}{References}
   \small
   \begin{thebibliography}{9}
