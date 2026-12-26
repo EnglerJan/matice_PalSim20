@@ -130,7 +130,7 @@
       \]
     \end{resultbox}
   }
-  \onslide<4->{The unique solution is
+  \onslide<4->{The unique solution for $F=b_1b_2^T$ is
     \[
       X=\int_0^\infty\ee^{-tA}b_1b_2\trans\ee^{-tB}\dd t.
     \]
@@ -207,12 +207,7 @@
   \[
     T_j(\cos\theta)=\cos(j\theta),\qquad 0\leq\theta\leq\pi,
   \]
-  \[
-    T_0(z)=1,\quad T_1(z)=z,\quad
-    T_{j+1}(z)=2zT_j(z)-T_{j-1}(z).
-  \]
   \onslide<2->{
-    Substituting $z=\cos\theta$ gives the weighted orthogonality:
     \begin{align*}
       \int_{-1}^{1}\frac{T_i(z)T_j(z)}{\sqrt{1-z^2}}\dd z
         &=\int_0^\pi\cos(i\theta)\cos(j\theta)\dd\theta \\
@@ -243,14 +238,9 @@
       &=\frac2\pi\int_0^\pi\ee^{a\cos\theta}\cos(j\theta)\dd\theta,
       \qquad j\geq1.}
   \end{align*}
-  \onslide<3->{
-    \medskip
-    These are the cosine Fourier coefficients of $\ee^{a\cos\theta}$.
-  }
 \end{frame}
 
 \begin{frame}{The coefficients are modified Bessel functions}
-  For $a>0$ and real $\nu$, the modified Bessel function has the representation
   \begin{align*}
     I_\nu(a)
       ={}&\frac1\pi\int_0^\pi\ee^{a\cos\theta}\cos(\nu\theta)\dd\theta\\
@@ -270,8 +260,6 @@
         \qquad -1\leq z\leq1.
       \]
     \end{resultbox}
-    {\footnotesize The series converges absolutely and uniformly on $[-1,1]$.
-    At $a=0$, use continuity.}
   }
 \end{frame}
 
@@ -282,51 +270,39 @@
     A':=\frac{c_AI-A}{d_A}.
   \]
   \onslide<2->{
-    \[
-      \sigma(A')\subset[-1,1],\qquad
-      A=c_AI-d_AA',\qquad
-      \ee^{-tA}=\ee^{-c_At}\ee^{d_AtA'}.
-    \]
-  }
-  \onslide<3->{
     \begin{resultbox}
     \[
-      \ee^{-tA}=\ee^{-c_At}
+		\ee^{-tA}=\ee^{-c_At}\ee^{d_AA't}=\ee^{-c_At}
       \left[I_0(d_At)I+2\sum_{j=1}^{\infty}I_j(d_At)T_j(A')\right].
     \]
     \end{resultbox}
-    Since $A'$ is symmetric,
     \[
-      \norm{T_j(A')}_2=\max_{\lambda\in\sigma(A')}|T_j(\lambda)|\leq1.
+		\sigma(A')\subset [-1,1] \quad \Rightarrow \quad \norm{T_j(A')}_2=\max_{\lambda\in\sigma(A')}|T_j(\lambda)|\leq1.
     \]
   }
 \end{frame}
 
 \begin{frame}{Now choose polynomial Krylov subspaces}
   \[
-    \range(V_k)=\Kry_k(A,b_1):=\Span\{b_1,Ab_1,\ldots,A^{k-1}b_1\},
+    \range(V_k)=\Kry_k(A,b_1)
   \]
   \[
     \range(W_k)=\Kry_k(B,b_2),\qquad A_k=V_k\trans AV_k.
   \]
   \onslide<2->{
-    Polynomial exactness: for every polynomial $q$ with $\deg q\leq k-1$,
-    \[
-      q(A)b_1=V_kq(A_k)V_k\trans b_1.
-    \]
-    {\small Indeed, $A^jb_1\in\range(V_k)$ for $j<k$, so repeated
-    projection leaves these vectors unchanged.}\par
+	  \begin{equation*}
+		  \forall q,\ \deg q\leq k-1\colon\  q(A)b_1=V_kq(A_k)V_k\trans b_1.
+	  \end{equation*}
+\par
   }
   \onslide<3->{
-    For $f_t(z):=\ee^{-tz}$, subtract the same polynomial action on both sides:
     \begin{align*}
       x-x_k
-      &=[f_t(A)-q(A)]b_1
-       -V_k[f_t(A_k)-q(A_k)]V_k\trans b_1,\\[0.3em]
+      &=[e^{-tA}-q(A)]b_1
+       -V_k[e^{-tA_k}-q(A_k)]V_k\trans b_1,\\[0.3em]
       \norm{x-x_k}_2
-      &\leq2\max_{z\in[a,M_A]}|f_t(z)-q(z)|.
+      &\leq2\max_{z\in[a,M_A]}|e^{-tA}-q(z)|.
     \end{align*}
-    {\small Here $\sigma(A_k)\subset[a,M_A]$ and $\norm{b_1}_2=1$.}
   }
 \end{frame}
 
@@ -351,13 +327,10 @@
         \leq4\ee^{-c_At}\sum_{j=k}^\infty I_j(d_At).
       \]
     \end{resultbox}
-    The analogous bound holds for $y-y_k$, with
-    $c_B=(\lambda_{\max}(B)+b)/2$ and $d_B=(\lambda_{\max}(B)-b)/2$.
   }
 \end{frame}
 
 \begin{frame}{Integrating the Bessel coefficients}
-  For $p>1$ and integer $j\geq0$, the integral representation and Fubini give
   \begin{align*}
     L_j(p)&:=\int_0^\infty\ee^{-ps}I_j(s)\dd s\\
       &=\frac1\pi\int_0^\pi\cos(j\theta)
@@ -388,7 +361,6 @@
     E_A:=\int_0^\infty\ee^{-bt}\norm{x(t)-x_k(t)}_2\dd t.
   \]
   \onslide<2->{
-    The tail bound and Tonelli's theorem give
     \begin{align*}
       E_A&\leq4\sum_{j=k}^\infty\int_0^\infty
         \ee^{-(c_A+b)t}I_j(d_At)\dd t\\
@@ -429,22 +401,6 @@
       \rho_A=\frac{\sqrt{\widehat\kappa_A}+1}{\sqrt{\widehat\kappa_A}-1}.
     \]
   }
-  \onslide<3->{
-    \begin{resultbox}
-      In the Lyapunov case $B=A$, write
-      $\lambda_{\min}=a$ and $\lambda_{\max}=\lambda_{\max}(A)$. Then
-      \[
-        \widehat\kappa=\frac{\lambda_{\max}+\lambda_{\min}}{2\lambda_{\min}},
-        \qquad
-        p=\frac{3\lambda_{\min}+\lambda_{\max}}{\lambda_{\max}-\lambda_{\min}}
-          =\frac{\widehat\kappa+1}{\widehat\kappa-1},
-      \]
-      \[
-        \rho=p+\sqrt{p^2-1}
-          =\frac{\sqrt{\widehat\kappa}+1}{\sqrt{\widehat\kappa}-1}.
-      \]
-    \end{resultbox}
-  }
 \end{frame}
 
 \begin{frame}{Simplifying the integrated tail}
@@ -482,13 +438,9 @@
 \end{frame}
 
 \begin{frame}{The error bound for the Sylvester equation}
-  $A,B$ are SPD, $\norm{b_1}_2=\norm{b_2}_2=1$, and
-  \[
-    AX+XB=b_1b_2\trans,\qquad X_k=V_kY_kW_k\trans,
-  \]
-  where $V_k,W_k$ span $\Kry_k(A,b_1),\Kry_k(B,b_2)$, with $k\geq1$.
   \onslide<2->{
     \begin{resultbox}
+	For  $\norm{\cdot}_\star=\norm{\cdot}_2$ or $\norm{\cdot}_F$,
     \small
     \[
     \begin{aligned}
@@ -507,8 +459,6 @@
       \qquad
       \widehat\kappa_B=\frac{\lambda_{\max}(B)+\lambda_{\min}(A)}{\lambda_{\min}(A)+\lambda_{\min}(B)}.
     \]
-    {\footnotesize $\norm{\cdot}_\star=\norm{\cdot}_2$ or $\norm{\cdot}_F$.
-    For unnormalized $b_1,b_2$, multiply the bound by $\norm{b_1}_2\norm{b_2}_2$.}
   }
 \end{frame}
 
