@@ -1,14 +1,9 @@
-matlab kod: poslat italovi do 27.12
+Simon: Example 1, script ex1/solve_ex1_system.m
 
-prezentace: 5.1.
+Honza: intro + Section 3 
 
-Simon: Example 1
+Michal: Section 4 (Example 2,3) script ex2_3/Example2.m, ex2_3/Example3.m
 
-Honza: Section 3, natexovat uvod
-skoro hotovo modulo prepisovani ai halucinaci
+Vojta: Example 4, script section5/Example4.m
 
-Michal: Section 4 (Example 2,3)
-
-Vojta: Example 4
-
-Sebastian: Section 5
+Sebastian: the rest of section5/
